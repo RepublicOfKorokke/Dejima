@@ -6,20 +6,20 @@ https://github.com/user-attachments/assets/79bed8be-ec23-44ba-8027-ba5f7b0fcba0
 
 ## Features
 
-| Area | What you get |
-| :--- | :--- |
-| **Sessions** | Create, rename, delete, branch, switch, and preview chats; auto-save; title generation. |
-| **Chat** | Streaming Markdown (code, tables, quotes), chain-of-thought display, and per-response tokens/s plus time to first token (TTFT). |
-| **Models** | OpenAI-compatible endpoints, native Google Gemini, and OpenCode Go; per-model API keys; selectable hyperparameters. |
-| **Agent mode** | `bash`, `read_file`, `write_file`, `edit_file`, and subagents in a loop — recorded runs you can resume; per-tool `ask`/`auto`/`deny`; diff previews; typed-`YES` guardrails. |
-| **Input & customization** | Prompt templates, message snippets, `$EDITOR` history editing, post-response and approval hooks, remappable keys. |
-| **Privacy** | No telemetry, no background requests, and plain-text sessions that stay on your machine. |
+| Area                      | What you get                                                                                                                                                                 |
+| :------------------------ | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Sessions**              | Create, rename, delete, branch, switch, and preview chats; auto-save; title generation.                                                                                      |
+| **Chat**                  | Streaming Markdown (code, tables, quotes), chain-of-thought display, and per-response tokens/s plus time to first token (TTFT).                                              |
+| **Models**                | OpenAI-compatible endpoints, native Google Gemini, and OpenCode Go; per-model API keys; selectable hyperparameters.                                                          |
+| **Agent mode**            | `bash`, `read_file`, `write_file`, `edit_file`, and subagents in a loop — recorded runs you can resume; per-tool `ask`/`auto`/`deny`; diff previews; typed-`YES` guardrails. |
+| **Input & customization** | Prompt templates, message snippets, `$EDITOR` history editing, post-response and approval hooks, remappable keys.                                                            |
+| **Privacy**               | No telemetry, no background requests, and plain-text sessions that stay on your machine.                                                                                     |
 
 ## Requirements
 
-| Component | Requirement |
-| :--- | :--- |
-| **Terminal** | ANSI color support; TrueColor recommended. |
+| Component        | Requirement                                                               |
+| :--------------- | :------------------------------------------------------------------------ |
+| **Terminal**     | ANSI color support; TrueColor recommended.                                |
 | **LLM endpoint** | Any OpenAI-compatible endpoint, native Google Gemini API, or OpenCode Go. |
 
 ## Quick Start
@@ -72,23 +72,23 @@ Type a message and press `Enter`. The reply streams in. Two `Esc` presses within
 
 Type `/` at the start of the input to start a slash command, or press `Ctrl-k` while composing to pick one from the palette.
 
-| Group | Command | What it does |
-| :--- | :--- | :--- |
-| Sessions | `/session` | Open the sessions popup: create, rename, delete, branch, switch, preview. |
-| Sessions | `/timeline` | Jump to a User or Assistant message in the current session. |
-| Models | `/model` | Choose the active model. |
-| Models | `/hyper-params` | Set generation hyperparameters; the value popup's `c` clears the selection. |
-| Input | `/prompt` | Select or clear a system prompt template. |
-| Input | `/snippet` | Send a saved message snippet (no arguments). |
-| Input | `/editor [text]` | Compose the pending message in `$EDITOR`. |
-| Input | `/edit` | Edit the whole chat history in `$EDITOR`. |
-| Chat | `/preview` | Read the chat history in `preview_command` (read-only; falls back to the editor). |
-| Chat | `/copy` | Copy the last reply to the clipboard. |
-| Chat | `/regenerate` | Discard and regenerate the last reply (archived to `{id}.trash.toml`). |
-| Chat | `/generate-title` | Name the session from the conversation. |
-| Agent | `/agent` | Toggle agent mode on or off. |
-| Agent | `/subagent <name> [request]`, `/subagent <name> resume <id> [request]` | Delegate to a subagent, or continue a recorded run with its full context; bare `/subagent` opens the roster. |
-| App | `/quit` | Quit Dejima. |
+| Group    | Command                                                                | What it does                                                                                                                                  |
+| :------- | :--------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sessions | `/session`                                                             | Open the sessions popup: create, rename, delete, branch, switch, preview.                                                                     |
+| Sessions | `/timeline`                                                            | Jump to a User or Assistant message in the current session.                                                                                   |
+| Models   | `/model`                                                               | Choose the active model.                                                                                                                      |
+| Models   | `/hyper-params`                                                        | Set generation hyperparameters; the value popup's `c` clears the selection.                                                                   |
+| Input    | `/prompt`                                                              | Select or clear a system prompt template.                                                                                                     |
+| Input    | `/snippet`                                                             | Send a saved message snippet (no arguments).                                                                                                  |
+| Input    | `/editor [text]`                                                       | Compose the pending message in `$EDITOR`.                                                                                                     |
+| Input    | `/edit`                                                                | Edit the whole chat history in `$EDITOR`.                                                                                                     |
+| Chat     | `/preview`                                                             | Read the chat history in `preview_command` (read-only; falls back to the editor).                                                             |
+| Chat     | `/copy`                                                                | Copy the last reply to the clipboard.                                                                                                         |
+| Chat     | `/regenerate`                                                          | Discard and regenerate the last reply (archived to `sessions/<id>/trash.toml`); after an interrupted subagent run it resumes the run instead. |
+| Chat     | `/generate-title`                                                      | Name the session from the conversation.                                                                                                       |
+| Agent    | `/agent`                                                               | Toggle agent mode on or off.                                                                                                                  |
+| Agent    | `/subagent <name> [request]`, `/subagent <name> resume <id> [request]` | Delegate to a subagent, or continue a recorded run with its full context; bare `/subagent` opens the roster.                                  |
+| App      | `/quit`                                                                | Quit Dejima.                                                                                                                                  |
 
 Commands that take no arguments reject trailing text (for example `/prompt foo`); `/editor [text]` and `/subagent <name> [request]` accept it. A message whose text only starts with a command name — with no separating space, such as `/snippets are useful` — is sent normally.
 
@@ -98,127 +98,129 @@ The text you were typing is kept when a command opens a popup; `/editor` opens t
 
 ### Keybindings
 
-All 34 actions are remappable under `[keys]` in `config.toml`; free-text typing is not. Bindings resolve per context, so the same key can mean different things on the main screen and inside a popup.
+All 36 actions are remappable under `[keys]` in `config.toml`; free-text typing is not. Bindings resolve per context, so the same key can mean different things on the main screen and inside a popup.
 
-| Context | Key | Action |
-| :--- | :--- | :--- |
-| **Main** | `Enter` | Send the message, or run the slash command. |
-| **Main** | `Ctrl-o` | Compose the current input in `$EDITOR`. |
-| **Main** | `Ctrl-k` | Open the command palette (while composing; no-op while busy or in a popup). |
-| **Main** | `Ctrl-u` / `Ctrl-d` | Scroll the transcript up / down. |
-| **Main** | `Esc` `Esc` | Cancel a stream or a running agent turn. |
-| **Main** | `Ctrl-c` | Clear the input; quit when the input is empty or a popup is open. |
-| **List popups** | `Tab` / `Shift-Tab` | Next / previous item (`Ctrl-n` / `Ctrl-p`). |
-| **List popups** | `Ctrl-f` | Start filtering (clears the query). |
-| **List popups** | `Esc` | End filtering if active; otherwise close the popup. |
-| **Confirm** | `y` / `n` | Approve / deny. |
-| **Confirm** | `Tab` | Toggle between the diff preview and the chat. |
-| **Text entry** | `Enter` / `Esc` | Confirm / cancel the typed name. |
+| Context         | Key                 | Action                                                                                             |
+| :-------------- | :------------------ | :------------------------------------------------------------------------------------------------- |
+| **Main**        | `Enter`             | Send the message, or run the slash command.                                                        |
+| **Main**        | `Ctrl-o`            | Compose the current input in `$EDITOR`.                                                            |
+| **Main**        | `Ctrl-k`            | Open the command palette (while composing; no-op while busy or in a popup).                        |
+| **Main**        | `Ctrl-u` / `Ctrl-d` | Scroll the transcript up / down.                                                                   |
+| **Main**        | `Ctrl-t`            | While a subagent is running, toggle between the parent transcript and the subagent's live session. |
+| **Main**        | `Esc` `Esc`         | Cancel a stream or a running agent turn.                                                           |
+| **Main**        | `Ctrl-c`            | Clear the input; quit when the input is empty or a popup is open.                                  |
+| **List popups** | `Tab` / `Shift-Tab` | Next / previous item (`Ctrl-n` / `Ctrl-p`).                                                        |
+| **List popups** | `Ctrl-f`            | Start filtering (clears the query).                                                                |
+| **List popups** | `Esc`               | End filtering if active; otherwise close the popup.                                                |
+| **Confirm**     | `y` / `n`           | Approve / deny.                                                                                    |
+| **Confirm**     | `Tab`               | Toggle between the diff preview and the chat.                                                      |
+| **Text entry**  | `Enter` / `Esc`     | Confirm / cancel the typed name.                                                                   |
 
 <details>
-<summary><strong>Full keybinding reference (all 34 actions, by context)</strong></summary>
+<summary><strong>Full keybinding reference (all 36 actions, by context)</strong></summary>
 
 #### Main input
 
-| Action id | Default keys | Action |
-| :--- | :--- | :--- |
-| `submit_message` | `Enter` | Send the message, or run the slash command. |
-| `open_command_palette` | `Ctrl-k` | Open the command palette over the draft. Does nothing while busy or while a popup is open; `Esc` closes the palette. |
-| `cancel` | `Esc` | Close the inline `/` completion. While busy, the first press arms the double-`Esc` cancel window. |
-| `open_editor` | `Ctrl-o` | Compose the current input in `$EDITOR`; the saved text replaces the input. |
-| `quit` | `Ctrl-c` | Clear the input (and its completion); quit when the input is empty or a popup is open. |
-| `delete_char` | `Backspace` | Delete the last input character. Busy is read-only. |
-| `scroll_up` | `Ctrl-u` | Scroll the transcript up by `scroll_step` rows (default 10). |
-| `scroll_down` | `Ctrl-d` | Scroll the transcript down by `scroll_step` rows. |
-| `completion_next` | `Tab`, `Ctrl-n` | Cycle the inline `/` completion forward (wraps). |
-| `completion_prev` | `Shift-Tab`, `Ctrl-p` | Cycle the inline `/` completion backward (wraps). |
+| Action id              | Default keys          | Action                                                                                                               |
+| :--------------------- | :-------------------- | :------------------------------------------------------------------------------------------------------------------- |
+| `submit_message`       | `Enter`               | Send the message, or run the slash command.                                                                          |
+| `open_command_palette` | `Ctrl-k`              | Open the command palette over the draft. Does nothing while busy or while a popup is open; `Esc` closes the palette. |
+| `cancel`               | `Esc`                 | Close the inline `/` completion. While busy, the first press arms the double-`Esc` cancel window.                    |
+| `open_editor`          | `Ctrl-o`              | Compose the current input in `$EDITOR`; the saved text replaces the input.                                           |
+| `quit`                 | `Ctrl-c`              | Clear the input (and its completion); quit when the input is empty or a popup is open.                               |
+| `delete_char`          | `Backspace`           | Delete the last input character. Busy is read-only.                                                                  |
+| `scroll_up`            | `Ctrl-u`              | Scroll the transcript up by `scroll_step` rows (default 10).                                                         |
+| `scroll_down`          | `Ctrl-d`              | Scroll the transcript down by `scroll_step` rows.                                                                    |
+| `completion_next`      | `Tab`, `Ctrl-n`       | Cycle the inline `/` completion forward (wraps).                                                                     |
+| `completion_prev`      | `Shift-Tab`, `Ctrl-p` | Cycle the inline `/` completion backward (wraps).                                                                    |
 
 #### Shared list popups
 
 These bindings work in `/session`, `/model`, `/prompt`, `/snippet`, `/hyper-params`, `/timeline`, `/subagent`, and the command palette.
 
-| Action id | Default keys | Action |
-| :--- | :--- | :--- |
-| `list_next` | `Tab`, `Ctrl-n` | Move the selection down (wraps). |
-| `list_prev` | `Shift-Tab`, `Ctrl-p` | Move the selection up (wraps). |
-| `filter_toggle` | `Ctrl-f` | Start filtering and clear the query. The command palette is always filtering, so there it only clears the query. |
-| `list_close` | `Esc` | End filtering if active, otherwise close the popup. The command palette has no separate filtering stage, so `Esc` closes it on the first press. |
+| Action id       | Default keys          | Action                                                                                                                                          |
+| :-------------- | :-------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
+| `list_next`     | `Tab`, `Ctrl-n`       | Move the selection down (wraps).                                                                                                                |
+| `list_prev`     | `Shift-Tab`, `Ctrl-p` | Move the selection up (wraps).                                                                                                                  |
+| `filter_toggle` | `Ctrl-f`              | Start filtering and clear the query. The command palette is always filtering, so there it only clears the query.                                |
+| `list_close`    | `Esc`                 | End filtering if active, otherwise close the popup. The command palette has no separate filtering stage, so `Esc` closes it on the first press. |
 
 Typed characters narrow the list once filtering is active (always active in the command palette).
 
 #### Command palette
 
-| Action id | Default keys | Action |
-| :--- | :--- | :--- |
-| `command_run` | `Enter` | Run the selected command. The draft is kept; `/editor` opens it in `$EDITOR`, and `/quit` skips the restore. An empty filter does nothing. |
+| Action id     | Default keys | Action                                                                                                                                     |
+| :------------ | :----------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
+| `command_run` | `Enter`      | Run the selected command. The draft is kept; `/editor` opens it in `$EDITOR`, and `/quit` skips the restore. An empty filter does nothing. |
 
 #### Session popup (`/session`)
 
-| Action id | Default keys | Action |
-| :--- | :--- | :--- |
-| `session_open` | `Enter` | Switch to the selected session. |
-| `session_new` | `n` | Create a session (name entry). |
-| `session_rename` | `r` | Rename the selected session. |
-| `session_delete` | `d` | Delete the selected session (confirmation). |
-| `session_branch` | `b` | Branch the selected session into a new one. |
-| `session_preview` | `p` | Toggle the selected session's transcript behind the popup. |
+| Action id         | Default keys | Action                                                     |
+| :---------------- | :----------- | :--------------------------------------------------------- |
+| `session_open`    | `Enter`      | Switch to the selected session.                            |
+| `session_new`     | `n`          | Create a session (name entry).                             |
+| `session_rename`  | `r`          | Rename the selected session.                               |
+| `session_delete`  | `d`          | Delete the selected session (confirmation).                |
+| `session_branch`  | `b`          | Branch the selected session into a new one.                |
+| `session_preview` | `p`          | Toggle the selected session's transcript behind the popup. |
 
 #### Prompt popup (`/prompt`)
 
-| Action id | Default keys | Action |
-| :--- | :--- | :--- |
-| `prompt_select` | `Enter` | Apply the selected template to the session. |
-| `prompt_clear` | `c` | Clear the session's prompt. |
+| Action id       | Default keys | Action                                      |
+| :-------------- | :----------- | :------------------------------------------ |
+| `prompt_select` | `Enter`      | Apply the selected template to the session. |
+| `prompt_clear`  | `c`          | Clear the session's prompt.                 |
 
 #### Snippet popup (`/snippet`)
 
-| Action id | Default keys | Action |
-| :--- | :--- | :--- |
-| `snippet_select` | `Enter` | Send the selected snippet's content as a user message. |
+| Action id        | Default keys | Action                                                 |
+| :--------------- | :----------- | :----------------------------------------------------- |
+| `snippet_select` | `Enter`      | Send the selected snippet's content as a user message. |
 
 #### Model popup (`/model`)
 
-| Action id | Default keys | Action |
-| :--- | :--- | :--- |
-| `model_select` | `Enter` | Make the selected model active. |
+| Action id      | Default keys | Action                          |
+| :------------- | :----------- | :------------------------------ |
+| `model_select` | `Enter`      | Make the selected model active. |
 
 #### Hyper-parameters popup (`/hyper-params`)
 
-| Action id | Default keys | Action |
-| :--- | :--- | :--- |
-| `hyperparam_open` | `Enter` | Open the selected parameter's value list; in the value list, apply the selected value. |
-| `hyperparam_clear` | `c` | Clear the session's value and fall back to the model default (value list only). |
+| Action id          | Default keys | Action                                                                                 |
+| :----------------- | :----------- | :------------------------------------------------------------------------------------- |
+| `hyperparam_open`  | `Enter`      | Open the selected parameter's value list; in the value list, apply the selected value. |
+| `hyperparam_clear` | `c`          | Clear the session's value and fall back to the model default (value list only).        |
 
 `Esc` in the value list returns to the parameter list; at the parameter list it closes the popup.
 
 #### Timeline popup (`/timeline`)
 
-| Action id | Default keys | Action |
-| :--- | :--- | :--- |
-| `timeline_jump` | `Enter` | Jump the transcript to the selected message. |
+| Action id       | Default keys | Action                                       |
+| :-------------- | :----------- | :------------------------------------------- |
+| `timeline_jump` | `Enter`      | Jump the transcript to the selected message. |
 
 #### Subagent popup (`/subagent`)
 
-| Action id | Default keys | Action |
-| :--- | :--- | :--- |
-| `subagent_complete` | `Enter` | Complete `/subagent <name> ` — or, for a recorded run, `/subagent <name> resume <id> ` — into the input. |
+| Action id           | Default keys | Action                                                                                                   |
+| :------------------ | :----------- | :------------------------------------------------------------------------------------------------------- |
+| `subagent_complete` | `Enter`      | Complete `/subagent <name> ` — or, for a recorded run, `/subagent <name> resume <id> ` — into the input. |
+| `subagent_view`     | `p`          | View the selected recorded run's full transcript (read-only).                                            |
 
 #### Confirmation dialogs
 
-| Action id | Default keys | Action |
-| :--- | :--- | :--- |
-| `confirm_yes` | `y` | Confirm the destructive action, or approve the parked tool call. |
-| `confirm_no` | `n`, `Esc` | Cancel the action, or deny the tool call. |
-| `toggle_confirm_view` | `Tab` | Switch the pending tool approval between the diff preview and the transcript. |
+| Action id             | Default keys | Action                                                                        |
+| :-------------------- | :----------- | :---------------------------------------------------------------------------- |
+| `confirm_yes`         | `y`          | Confirm the destructive action, or approve the parked tool call.              |
+| `confirm_no`          | `n`, `Esc`   | Cancel the action, or deny the tool call.                                     |
+| `toggle_confirm_view` | `Tab`        | Switch the pending tool approval between the diff preview and the transcript. |
 
 The tool-approval dialog also accepts `Enter` (approve) and `Esc` (deny) literally, even if those actions are remapped; `Ctrl-u` / `Ctrl-d` scroll the pane being shown. Dangerous calls require typing `YES`.
 
 #### Text entry (session names)
 
-| Action id | Default keys | Action |
-| :--- | :--- | :--- |
-| `text_submit` | `Enter` | Confirm the typed name. |
-| `text_cancel` | `Esc` | Cancel the entry without saving. |
+| Action id     | Default keys | Action                           |
+| :------------ | :----------- | :------------------------------- |
+| `text_submit` | `Enter`      | Confirm the typed name.          |
+| `text_cancel` | `Esc`        | Cancel the entry without saving. |
 
 Typed characters edit the field; `Backspace` deletes.
 
@@ -232,7 +234,7 @@ Every tool defaults to `ask`; configure `ask` / `auto` / `deny` per tool in `con
 
 Patterns in `[agent.danger]` (`commands` / `paths`) always require typing `YES` and pressing `Enter`, even under `auto`. This is a guardrail, not a sandbox.
 
-While Dejima is busy, the input line shows `Thinking...` and rejects input. Two `Esc` presses within one second cancel: running commands are killed, and each unanswered tool call is recorded as `Cancelled by user.` Run `/agent` again to turn it off.
+While Dejima is busy, the input line shows `Thinking...` and rejects input. Two `Esc` presses within one second cancel: running commands are killed, and each unanswered tool call is recorded as `Cancelled by user.` Quitting while an agent turn or subagent is running persists the interrupted run and the parent session, so `/regenerate` can resume the run later. Run `/agent` again to turn it off.
 
 <details>
 <summary><strong>Approval policies, limits, and matching rules</strong></summary>
@@ -243,11 +245,11 @@ While Dejima is busy, the input line shows `Thinking...` and rejects input. Two 
 
 Useful `[agent]` keys:
 
-| Key | Meaning |
-| :--- | :--- |
-| `shell` | Shell prefix for bash (default `"sh -c"`, e.g. `"zsh -l -c"`). |
+| Key            | Meaning                                                         |
+| :------------- | :-------------------------------------------------------------- |
+| `shell`        | Shell prefix for bash (default `"sh -c"`, e.g. `"zsh -l -c"`).  |
 | `bash_timeout` | Bash tool's per-command limit in seconds (1–3600; default 120). |
-| `max_rounds` | Tool rounds per message (1–10000). **Unset = unlimited.** |
+| `max_rounds`   | Tool rounds per message (1–10000). **Unset = unlimited.**       |
 
 > **Warning:** An unset `max_rounds` lets a tool loop run until the model answers or you cancel. `0` and values outside 1–10000 prevent startup.
 
@@ -274,24 +276,24 @@ temperature = "0.2"             # a choice id as a string, as declared in models
 
 - A subagent sees only the briefing the main model writes plus its own `system_prompt` — never your full chat history.
 - Spawns and the subagent's own tool calls follow the `[agent]` approval policies. A subagent cannot call another subagent.
-- Every run is recorded — a per-run transcript plus an index — and stays resumable, across cancels, session switches, and restarts (see below). Definitions load at startup.
+- Every run is recorded — one self-contained file per run — and stays resumable, across cancels, session switches, and restarts (see below). Definitions load at startup.
 
 <details>
 <summary><strong>Subagent reference: fields, delegation, and lifecycle</strong></summary>
 
-| Key | Required | Meaning |
-| :--- | :--- | :--- |
-| **file name** | yes | The subagent's name (`review.toml` → `review`); no spaces or path separators. |
-| `system_prompt` | yes | Its persona and instructions. |
-| `tools` | no | Whitelist — only these tools are offered; **omitted = none** (a consultation-only subagent that works with any model). |
-| `model` | no | Model for the run; must exist in `models.toml`. Required when `hyperparams` is non-empty. |
-| `description` | no | One-line label used in the roster and the `/subagent` popup. |
-| `hyperparams` | no | Generation-parameter selections: each entry maps a parameter name declared under `[model.hyperparams.<name>]` of the definition's `model` to one of its values, written as a string (`temperature = "0.2"`). A selection overrides the model's default for that subagent's runs only; unselected parameters keep the model default. |
+| Key             | Required | Meaning                                                                                                                                                                                                                                                                                                                             |
+| :-------------- | :------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **file name**   | yes      | The subagent's name (`review.toml` → `review`); no spaces or path separators.                                                                                                                                                                                                                                                       |
+| `system_prompt` | yes      | Its persona and instructions.                                                                                                                                                                                                                                                                                                       |
+| `tools`         | no       | Whitelist — only these tools are offered; **omitted = none** (a consultation-only subagent that works with any model).                                                                                                                                                                                                              |
+| `model`         | no       | Model for the run; must exist in `models.toml`. Required when `hyperparams` is non-empty.                                                                                                                                                                                                                                           |
+| `description`   | no       | One-line label used in the roster and the `/subagent` popup.                                                                                                                                                                                                                                                                        |
+| `hyperparams`   | no       | Generation-parameter selections: each entry maps a parameter name declared under `[model.hyperparams.<name>]` of the definition's `model` to one of its values, written as a string (`temperature = "0.2"`). A selection overrides the model's default for that subagent's runs only; unselected parameters keep the model default. |
 
 **What the model sees** (the tool's description lists every definition as `name — description (tools: …)`):
 
-| Sent to the model | Never sent |
-| :--- | :--- |
+| Sent to the model                                                                                                                         | Never sent                               |
+| :---------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------- |
 | The name, `description` (one line, clipped at 120 characters, `(no description)` if omitted), and the `tools` list (`no tools` if empty). | `system_prompt`, `model`, `hyperparams`. |
 
 The roster appears only when agent mode is on, the protocol supports tool calls, at least one definition exists, and `[agent] subagent` is not `deny`. The whole roster is capped at about 4 KB (`… (roster truncated)`).
@@ -304,23 +306,23 @@ The roster appears only when agent mode is on, the protocol supports tool calls,
 - Its `tools` whitelist is enforced, it cannot call another subagent, and `max_rounds` caps its loop with the same value as the main loop.
 - Declared `hyperparams` are validated at startup against the definition's model (the parameter must exist and the value must be one of its declared values — a typo aborts the start naming the file and key), and the run archive records them.
 - The final report returns as the tool result in the same turn, so the model can act on the findings immediately. A round-limited or failed run still delivers what it produced, above a short outcome line.
-- Every run is recorded and stays resumable: `/subagent <name> resume <id> [request]` — or the model's own `subagent` call with `resume: <id>` (the resumable list rides the tool description) — continues it with the full prior context: the original briefing, every round, the reasoning, and the report. The follow-up briefing rides as the last user turn; the run keeps its token, model, and settings, and starts a fresh round budget. Refusals (an unknown id, a different subagent, a missing transcript) answer as errors the model can correct.
+- Every run is recorded and stays resumable: `/subagent <name> resume <id> [request]` — or the model's own `subagent` call with `resume: <id>` (the resumable list rides the tool description) — continues it with the full prior context: the original briefing, every round, the reasoning, and the report. The follow-up briefing rides as the last user turn; the run keeps its provider token and starts a fresh round budget, while model, tools, and hyperparams resolve live from the definition at resume time (a definition without `model` inherits the session's current model). Refusals (an unknown id, a run from a different subagent, a removed definition) answer as errors the model can correct.
 
 **Watching a run** — cyan means "subagent":
 
-| Surface | What it shows |
-| :--- | :--- |
-| busy line | `⠋ subagent review · round 3 · bash: cargo test` |
-| chat pane | The narration under a cyan `⠿` label, with its live thinking in a branded block. |
-| tool confirmations | `subagent review · Run bash command?` with a cyan title. |
-| live Bash pane | `⠋ subagent review · ⚙ bash …` |
+| Surface            | What it shows                                                                    |
+| :----------------- | :------------------------------------------------------------------------------- |
+| busy line          | `⠋ subagent review · round 3 · bash: cargo test`                                 |
+| chat pane          | The narration under a cyan `⠿` label, with its live thinking in a branded block. |
+| tool confirmations | `subagent review · Run bash command?` with a cyan title.                         |
+| live Bash pane     | `⠋ subagent review · ⚙ bash …`                                                   |
 
-Two `Esc` presses cancel the whole turn including the run — the run is recorded and stays resumable, so a later `/subagent <name> resume <id>` picks up where it stopped.
+Two `Esc` presses cancel the whole turn including the run — the run is recorded and stays resumable, so a later `/subagent <name> resume <id>` — or `/regenerate` — picks up where it stopped. While the run streams, `Ctrl-t` toggles between the parent transcript and the subagent's full live session.
 
 **Files and lifecycle**
 
-- Definitions load once at startup: restart Dejima after adding or editing one; a malformed file aborts startup naming the file and key.
-- Every terminal — finished, cancelled, or aborted by a session switch — records a per-run transcript (`sessions/{id}.subagents/{run_id}.toml`, the run's token and full history in the `/edit` format) and a slim index record (`sessions/{id}.subagents.toml`: the run id, definition snapshot, effective model, and report head). Deleting the session removes both with it; branching a session copies both to the new session, so inherited runs stay resumable there. A report deleted from the transcript can still be copied back by hand from the transcript file.
+- Definitions load once at startup: restart Dejima after adding or editing one; a malformed file aborts startup naming the file and key. Resuming a run resolves the definition live, so edits take effect on the next resume; a removed definition keeps its runs viewable but refuses to resume them.
+- Every terminal — finished, cancelled, or aborted by a session switch — atomically rewrites one self-contained run file (`sessions/<id>/runs/<run_id>.toml`, the run's token plus its full history in the same `[[messages]]` format as `session.toml`; interrupted runs are checkpointed after every completed round). Deleting the session removes the whole directory with it; branching a session copies the run files verbatim, so inherited runs stay resumable there. A report deleted from the transcript can still be copied back by hand from the run file.
 
 </details>
 
@@ -339,7 +341,7 @@ By default, all files live in `~/.config/dejima/`:
 │   └── summarize.md
 ├── subagents/        # optional: one TOML file per subagent
 │   └── review.toml
-└── sessions/         # chat history (TOML), managed automatically
+└── sessions/         # chat history (one directory per session), managed automatically
 ```
 
 ### Custom locations
@@ -349,16 +351,16 @@ Every path is overridable. `--root <DIR>` moves all of them under `<DIR>`; indiv
 <details>
 <summary><strong>Path flags and examples</strong></summary>
 
-| Flag | Default |
-| :--- | :--- |
-| `--root <DIR>` | `~/.config/dejima` (the base for the rest) |
-| `--config <FILE>` | `<root>/config.toml` |
-| `--models <FILE>` | `<root>/models.toml` |
-| `--prompts <DIR>` | `<root>/prompts/` |
-| `--snippets <DIR>` | `<root>/snippets/` |
-| `--subagents <DIR>` | `<root>/subagents/` |
-| `--sessions <DIR>` | `<root>/sessions/` |
-| `--log <FILE>` | `<root>/dejima.log` |
+| Flag                | Default                                    |
+| :------------------ | :----------------------------------------- |
+| `--root <DIR>`      | `~/.config/dejima` (the base for the rest) |
+| `--config <FILE>`   | `<root>/config.toml`                       |
+| `--models <FILE>`   | `<root>/models.toml`                       |
+| `--prompts <DIR>`   | `<root>/prompts/`                          |
+| `--snippets <DIR>`  | `<root>/snippets/`                         |
+| `--subagents <DIR>` | `<root>/subagents/`                        |
+| `--sessions <DIR>`  | `<root>/sessions/`                         |
+| `--log <FILE>`      | `<root>/dejima.log`                        |
 
 An explicit flag beats `--root`; the environment variable `DEJIMA_ROOT` sets the root when `--root` is absent; otherwise `~/.config/dejima` is used. The root and the `prompts/`, `snippets/`, `subagents/`, and `sessions/` directories are created on startup. To keep one project's chats local while sharing your models and prompts:
 
@@ -376,16 +378,16 @@ dejima --root ./.dejima
 
 ### models.toml (required)
 
-| Field | Description |
-| :--- | :--- |
-| `name` | **Required.** Unique registry key and the model ID sent to the API. |
-| `endpoint` | **Required.** URL to POST to (meaning depends on `protocol`). |
-| `friendly_name` | Optional. Human label for the `/model` popup and chat headers. |
-| `api_key_env` | Optional. Env var holding the API key (never stored on disk). |
-| `protocol` | Optional. `"openai"` (default), `"gemini"`, or `"opencode-go"`. |
-| `reasoning_replay` | Optional. How stored reasoning is replayed: `"off"` (default), `"present"`, `"strict"`, or `"content"`. See [Reasoning replay](#reasoning-replay). |
+| Field                       | Description                                                                                                                                        |
+| :-------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                      | **Required.** Unique registry key and the model ID sent to the API.                                                                                |
+| `endpoint`                  | **Required.** URL to POST to (meaning depends on `protocol`).                                                                                      |
+| `friendly_name`             | Optional. Human label for the `/model` popup and chat headers.                                                                                     |
+| `api_key_env`               | Optional. Env var holding the API key (never stored on disk).                                                                                      |
+| `protocol`                  | Optional. `"openai"` (default), `"gemini"`, or `"opencode-go"`.                                                                                    |
+| `reasoning_replay`          | Optional. How stored reasoning is replayed: `"off"` (default), `"present"`, `"strict"`, or `"content"`. See [Reasoning replay](#reasoning-replay). |
 | `reasoning_replay_fallback` | Optional. Text used by `"strict"` for turns without stored reasoning (default: empty). Use a single space if your provider rejects an empty value. |
-| `hyperparams` | Optional. `[model.hyperparams.<name>]` tables for selectable request parameters. See [Hyperparameters](#hyperparameters). |
+| `hyperparams`               | Optional. `[model.hyperparams.<name>]` tables for selectable request parameters. See [Hyperparameters](#hyperparameters).                          |
 
 A minimal configuration:
 
@@ -491,12 +493,12 @@ project = [
 <details>
 <summary><strong>Mode reference and provider guidance</strong></summary>
 
-| Mode | When it applies | Messages with reasoning | Messages without reasoning |
-| :--- | :--- | :--- | :--- |
-| `"off"` | Always | Nothing | Nothing |
-| `"present"` | Always (agent on or off) | Replay the reasoning | Nothing |
-| `"strict"` | Only while agent mode is on (the request carries tools) | Replay the reasoning | Fallback (empty by default) |
-| `"content"` | Always (agent on or off) | Put the reasoning into the message text | Nothing |
+| Mode        | When it applies                                         | Messages with reasoning                 | Messages without reasoning  |
+| :---------- | :------------------------------------------------------ | :-------------------------------------- | :-------------------------- |
+| `"off"`     | Always                                                  | Nothing                                 | Nothing                     |
+| `"present"` | Always (agent on or off)                                | Replay the reasoning                    | Nothing                     |
+| `"strict"`  | Only while agent mode is on (the request carries tools) | Replay the reasoning                    | Fallback (empty by default) |
+| `"content"` | Always (agent on or off)                                | Put the reasoning into the message text | Nothing                     |
 
 - `"present"` replays only what the model actually reasoned about. It also works in plain chat.
 - `"strict"` is for providers that require the reasoning field on every previous assistant message once tools are present. Without agent mode it does nothing. `reasoning_replay_fallback` is a placeholder that satisfies that requirement; it is not new reasoning. Use `" "` if your provider rejects an empty value.
@@ -504,12 +506,12 @@ project = [
 
 Provider guidance:
 
-| Model family | Recommended `reasoning_replay` |
-| :--- | :--- |
-| DeepSeek (agent mode) | `"strict"` — `"present"` can fail; `"content"` does not satisfy the requirement |
-| GLM | `"present"`; use `"strict"` if turns without reasoning fail |
-| Native Gemini | `"off"` or `"content"`; `"present"`/`"strict"` have no effect |
-| Other OpenAI-compatible | `"off"` unless the server supports reasoning replay |
+| Model family            | Recommended `reasoning_replay`                                                  |
+| :---------------------- | :------------------------------------------------------------------------------ |
+| DeepSeek (agent mode)   | `"strict"` — `"present"` can fail; `"content"` does not satisfy the requirement |
+| GLM                     | `"present"`; use `"strict"` if turns without reasoning fail                     |
+| Native Gemini           | `"off"` or `"content"`; `"present"`/`"strict"` have no effect                   |
+| Other OpenAI-compatible | `"off"` unless the server supports reasoning replay                             |
 
 </details>
 
@@ -622,23 +624,23 @@ commands = [
 paths = [".env", ".git", "~", "../"]
 ```
 
-| Field | Description |
-| :--- | :--- |
-| `default_model` | Model name (must match `models.toml`). Defaults to the first model if omitted. |
-| `default_prompt` | Prompt file name in `prompts/` (without extension). |
-| `hook_command` | Shell command to run after every LLM response. |
-| `hook_shell` | Shell invocation prefix shared by both hooks (default: `"sh -c"`). |
-| `stream_fps` | Streaming redraw cap in fps (1–120, default 30). Lower it to reduce CPU usage. |
-| `scroll_step` | Rows scrolled per `Ctrl-u`/`Ctrl-d` press, in both the transcript and the tool-approval pane (1–500, default 10). |
-| `editor_command` | Editor used by `/editor`, `/edit`, `Ctrl-o`. Overrides `$EDITOR`; defaults to `$EDITOR`, then `vim`. |
-| `preview_command` | Viewer for `/preview` only. Falls back to `editor_command` → `$EDITOR` → `vim`. Prefer a blocking command (e.g. `glow -p`, `code -w`); the temp file is removed on return and has no `.md` extension, so extension-based viewers show plain text. |
-| `[agent]` | Per-tool approval for agentic mode: `ask` (default), `auto`, or `deny`. `deny` hides the tool from the model. An invalid policy, or a `shell` value that uses an approval keyword, aborts startup. |
-| `[agent] subagent` | Approval for the `subagent` tool (default `ask`): every delegation the model requests is confirmed. |
-| `[agent] shell` | Shell prefix for the bash tool (default `sh -c`; e.g. `zsh -l -c`). |
-| `[agent] ask_hook_command` | Shell command run when a tool-confirmation prompt appears; shares `hook_shell`. |
-| `[agent] bash_timeout` | Per-run limit for the bash tool in seconds (1–3600; default 120). |
-| `[agent] max_rounds` | Tool-round cap per message (1–10000; unset = unlimited). |
-| `[agent.danger]` | `commands` / `paths` patterns that force typed confirmation (`YES` + Enter) even under `auto`. `commands` match shell commands; `paths` match workspace-relative paths (and shell text, so `cat .env` is caught). Matching tolerates formatting and case. Unknown keys abort startup. |
+| Field                      | Description                                                                                                                                                                                                                                                                           |
+| :------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `default_model`            | Model name (must match `models.toml`). Defaults to the first model if omitted.                                                                                                                                                                                                        |
+| `default_prompt`           | Prompt file name in `prompts/` (without extension).                                                                                                                                                                                                                                   |
+| `hook_command`             | Shell command to run after every LLM response.                                                                                                                                                                                                                                        |
+| `hook_shell`               | Shell invocation prefix shared by both hooks (default: `"sh -c"`).                                                                                                                                                                                                                    |
+| `stream_fps`               | Streaming redraw cap in fps (1–120, default 30). Lower it to reduce CPU usage.                                                                                                                                                                                                        |
+| `scroll_step`              | Rows scrolled per `Ctrl-u`/`Ctrl-d` press, in both the transcript and the tool-approval pane (1–500, default 10).                                                                                                                                                                     |
+| `editor_command`           | Editor used by `/editor`, `/edit`, `Ctrl-o`. Overrides `$EDITOR`; defaults to `$EDITOR`, then `vim`.                                                                                                                                                                                  |
+| `preview_command`          | Viewer for `/preview` only. Falls back to `editor_command` → `$EDITOR` → `vim`. Prefer a blocking command (e.g. `glow -p`, `code -w`); the temp file is removed on return and has no `.md` extension, so extension-based viewers show plain text.                                     |
+| `[agent]`                  | Per-tool approval for agentic mode: `ask` (default), `auto`, or `deny`. `deny` hides the tool from the model. An invalid policy, or a `shell` value that uses an approval keyword, aborts startup.                                                                                    |
+| `[agent] subagent`         | Approval for the `subagent` tool (default `ask`): every delegation the model requests is confirmed.                                                                                                                                                                                   |
+| `[agent] shell`            | Shell prefix for the bash tool (default `sh -c`; e.g. `zsh -l -c`).                                                                                                                                                                                                                   |
+| `[agent] ask_hook_command` | Shell command run when a tool-confirmation prompt appears; shares `hook_shell`.                                                                                                                                                                                                       |
+| `[agent] bash_timeout`     | Per-run limit for the bash tool in seconds (1–3600; default 120).                                                                                                                                                                                                                     |
+| `[agent] max_rounds`       | Tool-round cap per message (1–10000; unset = unlimited).                                                                                                                                                                                                                              |
+| `[agent.danger]`           | `commands` / `paths` patterns that force typed confirmation (`YES` + Enter) even under `auto`. `commands` match shell commands; `paths` match workspace-relative paths (and shell text, so `cat .env` is caught). Matching tolerates formatting and case. Unknown keys abort startup. |
 
 > **Warning:** The shell must accept the command as its final argument (e.g., `zsh -l -c`). Using a bare `hook_shell = "sh"` or `shell = "sh"` will fail at runtime. Prefixes are split on whitespace; quoting is not supported.
 
@@ -694,15 +696,15 @@ User-configured hooks (`hook_command`, `ask_hook_command`) run in the background
 
 ## Troubleshooting
 
-| Issue | Resolution |
-| :--- | :--- |
-| **"Failed to load models.toml"** | Create it: `mkdir -p ~/.config/dejima`, then add `models.toml`. |
-| **Missing error logs** | Check `~/.config/dejima/dejima.log`. |
-| **HTTP 401 / Auth errors** | Set `api_key_env` in `models.toml` and export the variable. |
-| **HTTP 400 `MissingSessionID` (OpenCode Go)** | Set `protocol = "opencode-go"` on the model in `models.toml`. |
-| **Wrong `$EDITOR`** | Set your system `$EDITOR` variable; it is run via a shell, so full command lines like `open -W -a TextEdit` work (quit the app with ⌘Q to return). |
-| **Garbled screen** | Run the shell's `reset` command. |
-| **macOS: "cannot be opened" or killed on launch** | Browser downloads are quarantined; run `xattr -d com.apple.quarantine ./dejima` (or download with `curl`/`wget`). |
+| Issue                                             | Resolution                                                                                                                                         |
+| :------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **"Failed to load models.toml"**                  | Create it: `mkdir -p ~/.config/dejima`, then add `models.toml`.                                                                                    |
+| **Missing error logs**                            | Check `~/.config/dejima/dejima.log`.                                                                                                               |
+| **HTTP 401 / Auth errors**                        | Set `api_key_env` in `models.toml` and export the variable.                                                                                        |
+| **HTTP 400 `MissingSessionID` (OpenCode Go)**     | Set `protocol = "opencode-go"` on the model in `models.toml`.                                                                                      |
+| **Wrong `$EDITOR`**                               | Set your system `$EDITOR` variable; it is run via a shell, so full command lines like `open -W -a TextEdit` work (quit the app with ⌘Q to return). |
+| **Garbled screen**                                | Run the shell's `reset` command.                                                                                                                   |
+| **macOS: "cannot be opened" or killed on launch** | Browser downloads are quarantined; run `xattr -d com.apple.quarantine ./dejima` (or download with `curl`/`wget`).                                  |
 
 ## License
 
