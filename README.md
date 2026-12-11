@@ -94,6 +94,8 @@ Commands that take no arguments reject trailing text (for example `/prompt foo`)
 
 The text you were typing is kept when a command opens a popup; `/editor` opens that text in `$EDITOR`, and cancelling the editor restores it.
 
+`/edit` keeps every message exactly as it was, including text that quotes Dejima's own transcript markers; a backslash typed at the start of a line is read as an escape and loses one character on save.
+
 `/timeline` lists User and Assistant messages only. Rows show a fixed 1-based index and use the chat sender colours; `Enter` jumps to the selected message, `Esc` closes, `Ctrl-f` filters, and `Tab` / `Shift-Tab` (or `Ctrl-n` / `Ctrl-p`) navigate.
 
 ### Keybindings
@@ -235,6 +237,8 @@ Every tool defaults to `ask`; configure `ask` / `auto` / `deny` per tool in `con
 Patterns in `[agent.danger]` (`commands` / `paths`) always require typing `YES` and pressing `Enter`, even under `auto`. This is a guardrail, not a sandbox.
 
 While Dejima is busy, the input line shows `Thinking...` and rejects input. Two `Esc` presses within one second cancel: running commands are killed, and each unanswered tool call is recorded as `Cancelled by user.` Quitting while an agent turn or subagent is running persists the interrupted run and the parent session, so `/regenerate` can resume the run later. Run `/agent` again to turn it off.
+
+On Unix, `SIGTERM` and `SIGHUP` (a service stop or a terminal hangup) quit the same way — the in-flight run is checkpointed and the terminal restored before exit. A session killed outright is still usable: an unanswered tool call left behind by the crash is closed with a `Cancelled by user.` result on your next message instead of dead-ending the conversation, so run `/regenerate` first if you would rather resume the interrupted run than abandon it.
 
 <details>
 <summary><strong>Approval policies, limits, and matching rules</strong></summary>
@@ -699,6 +703,7 @@ User-configured hooks (`hook_command`, `ask_hook_command`) run in the background
 | Issue                                             | Resolution                                                                                                                                         |
 | :------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **"Failed to load models.toml"**                  | Create it: `mkdir -p ~/.config/dejima`, then add `models.toml`.                                                                                    |
+| **Startup fails after editing a config file**     | Unknown keys are rejected, not ignored: the message names the offending key and prints the TOML line and caret.                                    |
 | **Missing error logs**                            | Check `~/.config/dejima/dejima.log`.                                                                                                               |
 | **HTTP 401 / Auth errors**                        | Set `api_key_env` in `models.toml` and export the variable.                                                                                        |
 | **HTTP 400 `MissingSessionID` (OpenCode Go)**     | Set `protocol = "opencode-go"` on the model in `models.toml`.                                                                                      |
